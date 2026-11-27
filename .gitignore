@@ -1,0 +1,12 @@
+
+# emacs
+dot-emacs.d/*
+!dot-emacs.d/lisp/
+!dot-emacs.d/*.el
+!dot-emacs.d/snippets/
+
+dot-config/herdr/*
+!dot-config/herdr/config.toml
+
+.config/tmux/plugins/
+*.out
