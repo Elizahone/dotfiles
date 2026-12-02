@@ -17,7 +17,12 @@ vim.keymap.set({"n", "x"}, "<C-m>", "q") -- record a macor
 vim.keymap.set("n", "<leader>c", ":nohlsearch<CR>", { desc = "Clear search highlights" })
 
 vim.keymap.set("x", "p", [["_dP]], { noremap = true, desc = "Paste over selection without losing yanked text" })
-vim.keymap.set({"x", "n"}, "x", [["_x]], { desc = "delte a char without losing yanked text" })
+
+-- Only explicit yanks (y/Y) write to registers (with clipboard=unnamedplus, that's the system clipboard);
+-- all delete/change commands use the blackhole register and never touch the unnamed register
+for _, lhs in ipairs({ "d", "D", "c", "C", "s", "S", "x", "X" }) do
+    vim.keymap.set({ "n", "x" }, lhs, '"_' .. lhs, { desc = "Change/delete without yanking" })
+end
 
 vim.keymap.set({ "n", "v" }, "<leader>d", [["_d]], { desc = "Delete without yanking" })
 

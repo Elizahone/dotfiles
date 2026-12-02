@@ -10,7 +10,7 @@ vim.pack.add({
   "https://github.com/nvim-tree/nvim-web-devicons",
 })
 
-
-require('neo-tree').setup({
-  -- options go here
+require("neo-tree").setup({
+    enable_git_status = false,
+    enable_diagnostics = false,
 })

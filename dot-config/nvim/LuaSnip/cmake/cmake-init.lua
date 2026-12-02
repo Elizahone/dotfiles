@@ -32,7 +32,7 @@ return {
                   set(CMAKE_BUILD_TYPE Debug CACHE STRING "Choose the type of build." FORCE)
                 endif()
                 set_property(CACHE CMAKE_BUILD_TYPE PROPERTY
-                    STRINGS Debug Release RelWithDebInfo MinSizeRel)
+                    STRINGS Debug Release RelWithDebInfo MiniSizeRel)
                 message(STATUS "Build Type: ${CMAKE_BUILD_TYPE}")
                 cmake_host_system_information(RESULT CPU_NUMS QUERY NUMBER_OF_LOGICAL_CORES)
                 message(STATUS "CPU NUMS on current server is: ${CPU_NUMS}")
