@@ -26,7 +26,7 @@ hl.monitor({
     output   = "",
     mode     = "preferred",
     position = "auto",
-    scale    = "auto",
+    scale    = "1.25",
 })
 
 hl.monitor({
@@ -41,7 +41,7 @@ hl.monitor({
 -- Set programs that you use
 local terminal    = "foot"
 local fileManager = "dolphin"
-local menu        = "hyprlauncher"
+local menu        = "tofi-drun --drun-launch=true"
 
 
 -------------------
@@ -367,3 +367,13 @@ hl.window_rule({
     move  = "20 monitor_h-120",
     float = true,
 })
+
+
+
+hl.window_rule({
+    name  = "special-workspace",
+    match = { workspace = "special:magic" },
+
+    opacity = "0.9",
+})
+
