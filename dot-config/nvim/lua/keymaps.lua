@@ -20,13 +20,13 @@ vim.keymap.set("x", "p", [["_dP]], { noremap = true, desc = "Paste over selectio
 
 -- Only explicit yanks (y/Y) write to registers (with clipboard=unnamedplus, that's the system clipboard);
 -- all delete/change commands use the blackhole register and never touch the unnamed register
-for _, lhs in ipairs({ "d", "D", "c", "C", "s", "S", "x", "X" }) do
+for _, lhs in ipairs({ "D", "c", "C", "s", "S", "x", "X" }) do
     vim.keymap.set({ "n", "x" }, lhs, '"_' .. lhs, { desc = "Change/delete without yanking" })
 end
 
 vim.keymap.set({ "n", "v" }, "<leader>d", [["_d]], { desc = "Delete without yanking" })
 
-vim.keymap.set("i", "<C-g>", "<Esc>")
+vim.keymap.set({ "i", "n", "v", "x" }, "<C-g>", "<Esc>")
 
 vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv", { desc = "moves lines down in visual selection" })
 vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv", { desc = "moves lines up in visual selection" })
