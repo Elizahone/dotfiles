@@ -13,4 +13,7 @@ vim.pack.add({
 require("neo-tree").setup({
     enable_git_status = false,
     enable_diagnostics = false,
+    filesystem = {
+      hijack_netrw_behavior = "disabled",
+    },
 })
