@@ -92,6 +92,23 @@ hl.env("HYPRCURSOR_SIZE", "24")
 
 
 -----------------------
+------- RENDER --------
+-----------------------
+
+-- Hyprland 0.57 的 Auto HDR 会在这块 SDR 外接屏（DP-1 的 EDID 却上报了 HDR）
+-- 被 Chromium 系浏览器全屏时误触发：重新做 DRM modeset（黑屏），并把 SDR
+-- 内容塞进默认 80 nits 的 HDR 容器（发暗、偏色）。关掉 auto HDR 即可。
+hl.config({
+    render = {
+        cm_auto_hdr = 0,
+    },
+    quirks = {
+        prefer_hdr = 0,
+    },
+})
+
+
+-----------------------
 ---- LOOK AND FEEL ----
 -----------------------
 
@@ -154,14 +171,17 @@ hl.curve("quick",          { type = "bezier", points = { {0.15, 0},    {0.1, 1} 
 
 -- Default springs
 hl.curve("easy",           { type = "spring", mass = 1, stiffness = 71.2633, dampening = 15.8273644 })
+-- 和 easy 同一个回弹手感（阻尼比 ζ 不变），但刚度 ×4、阻尼 ×2，大约快一倍。
+-- 注意：spring 曲线下 speed 参数会被忽略，快慢只由 stiffness/dampening 决定。
+hl.curve("easyFast",       { type = "spring", mass = 1, stiffness = 285.0532, dampening = 31.6547288 })
 
 hl.animation({ leaf = "global",        enabled = true,  speed = 10,   bezier = "default" })
 hl.animation({ leaf = "border",        enabled = true,  speed = 5.39, bezier = "easeOutQuint" })
-hl.animation({ leaf = "windows",       enabled = true,  speed = 4.79, spring = "easy" })
-hl.animation({ leaf = "windowsIn",     enabled = true,  speed = 4.1,  spring = "easy",         style = "popin 87%" })
-hl.animation({ leaf = "windowsOut",    enabled = true,  speed = 1.49, bezier = "linear",       style = "popin 87%" })
-hl.animation({ leaf = "fadeIn",        enabled = true,  speed = 1.73, bezier = "almostLinear" })
-hl.animation({ leaf = "fadeOut",       enabled = true,  speed = 1.46, bezier = "almostLinear" })
+hl.animation({ leaf = "windows",       enabled = true,  speed = 2.0,  spring = "easyFast" })
+hl.animation({ leaf = "windowsIn",     enabled = true,  speed = 1.5,  spring = "easyFast",     style = "popin 87%" })
+hl.animation({ leaf = "windowsOut",    enabled = true,  speed = 1.0,  bezier = "quick",        style = "popin 87%" })
+hl.animation({ leaf = "fadeIn",        enabled = true,  speed = 4.73, bezier = "almostLinear" })
+hl.animation({ leaf = "fadeOut",       enabled = true,  speed = 2.46, bezier = "almostLinear" })
 hl.animation({ leaf = "fade",          enabled = true,  speed = 3.03, bezier = "quick" })
 hl.animation({ leaf = "layers",        enabled = true,  speed = 3.81, bezier = "easeOutQuint" })
 hl.animation({ leaf = "layersIn",      enabled = true,  speed = 4,    bezier = "easeOutQuint", style = "fade" })
