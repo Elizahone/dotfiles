@@ -9,28 +9,40 @@
 # NOTE: history is NOT affected by ZDOTDIR, HISTFILE must be set explicitly.
 
 
+# --- environment & history -------------------------------------------------
 [ -f "$HOME/.config/zsh/env.sh" ] && source "$HOME/.config/zsh/env.sh"
 
-if [[ ! -d $XDG_CACHE_HOME/zsh ]]
-then
+if [[ ! -d $XDG_CACHE_HOME/zsh ]]; then
     mkdir -p "$XDG_CACHE_HOME/zsh"
 fi
 export HISTFILE="$XDG_CACHE_HOME/zsh/zsh_history"
 
 
-# Install missing modules and update ${ZIM_HOME}/init.zsh if missing or outdated.
-if [[ ! ${ZIM_HOME}/init.zsh -nt ${ZIM_CONFIG_FILE} ]]; then
-  source ${ZIM_HOME}/zimfw.zsh init
+# --- plugin manager: zsh_unplugged -----------------------------------------
+# Plain git clones, no framework. https://github.com/mattmc3/zsh_unplugged
+ZPLUGINDIR=${ZPLUGINDIR:-${ZDOTDIR:-$HOME/.local/share/zsh}/plugins}
+
+if [[ ! -d $ZPLUGINDIR/zsh_unplugged ]]; then
+    git clone --quiet https://github.com/mattmc3/zsh_unplugged "$ZPLUGINDIR/zsh_unplugged"
 fi
-
-source ${ZIM_HOME}/init.zsh
-
-# Prompt built on Zim's prompt modules (prompt-pwd, git-info, duration-info)
-[ -f "$HOME/.config/zsh/prompt.zsh" ] && source "$HOME/.config/zsh/prompt.zsh"
-
-# Shell functions (proxy, ncd)
-[ -f "$HOME/.config/zsh/utils.sh" ] && source "$HOME/.config/zsh/utils.sh"
+source "$ZPLUGINDIR/zsh_unplugged/zsh_unplugged.zsh"
 
 
+# --- completion system (must run before zsh-syntax-highlighting) -----------
+autoload -Uz compinit
+compinit -d "$XDG_CACHE_HOME/zsh/zcompdump"
+
+
+# --- plugins ---------------------------------------------------------------
+# Add plugins with `plugin-load owner/repo`; append '@<commit-sha>' to pin a version.
+# zsh-syntax-highlighting must be the last plugin sourced.
+plugin-load zsh-users/zsh-autosuggestions
+plugin-load zsh-users/zsh-syntax-highlighting
+
+
+# --- aliases, prompt, shell functions, machine-local overrides -------------
+[ -f "$HOME/.config/zsh/aliases.zsh" ] && source "$HOME/.config/zsh/aliases.zsh"
+[ -f "$HOME/.config/zsh/prompt.zsh" ]  && source "$HOME/.config/zsh/prompt.zsh"
+[ -f "$HOME/.config/zsh/utils.sh" ]    && source "$HOME/.config/zsh/utils.sh"
 
 [ -f "$HOME/.shell_local" ] && . "$HOME/.shell_local"

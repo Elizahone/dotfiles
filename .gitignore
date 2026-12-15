@@ -8,5 +8,8 @@ dot-emacs.d/*
 dot-config/herdr/*
 !dot-config/herdr/config.toml
 
+# cloned by zsh_unplugged at shell startup
+dot-config/zsh/plugins/
+
 .config/tmux/plugins/
 *.out
