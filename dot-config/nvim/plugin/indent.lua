@@ -1,12 +1,3 @@
-vim.pack.add({ 'https://github.com/nvim-mini/mini.indentscope' })
-
-require('mini.indentscope').setup({
-    options = {
-        indent_at_cursor = false,
-    },
-    symbol = '│',
-})
-
 vim.pack.add({ 'https://github.com/saghen/blink.indent' })
 
 require('blink.indent').setup({
